@@ -1,30 +1,33 @@
-ping        check if alive
-ver         version and id
-who         host, user, IP, OS, uptime
-dump        send pending keylog
-shot        screenshot
-ls:C:\p     list first 40 items in folder
-get:C:\f    send file
-find:name   search files and folders by name across all drives
-findf:name  files only
-findd:name  folders only
-sh:cmd      run PowerShell
-clip        clipboard
-proc        top 25 CPU processes
-wifi        saved WiFi profiles
-beep        beep
-lock        lock session
-dl:url      download URL to machine
-shut        session report now
-sleep       sleep
-reboot      reboot
-update      update
-uninstall   remove everything
-webhook:url change destination
-zip:folder  compress folder
-persist     repair Windows keys
+# ping        ver se responde
+# ver         versao e id
+# who         host, user, IP, OS, uptime
+# dump        envia o keylog pendente
+# shot        print
+# ls:C:\p     mostra os primeiros 40 items da pasta
+# get:C:\f    envia ficheiro
+# find:nome 	Procura ficheiros e pastas com esse nome, em todos os discos
+# findf:nome	Só ficheiros
+# findd:nome	Só pastas
+# sh:cmd      executa PowerShell
+# clip        area de transferencia
+# proc        25 processos com mais CPU
+# wifi        perfis WiFi guardados
+# beep        bip
+# lock        bloqueia sessao
+# dl:url      descarrega URL para a maquina
+# shut        relatorio de sessao agora
+# sleep       suspende
+# reboot      reinicia
+# update      actualiza
+# uninstall   apaga tudo
+# webhook:url muda destino
+# zip:pasta   compacta pasta
+# persist     repara chaves de windows
+# runmru      LIMPAR REGISTO (HKEY) DEIXAR EM 1!!!!!!
+
+
 id=1
-cmd=ping
+cmd=runmru
 log=1
 live=0
 hb=1
