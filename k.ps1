@@ -172,6 +172,18 @@ function q8($n, $mode) {
   $hits | Select -First 60
 }
 
+function q10 {
+  $r = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU"
+  if (Test-Path $r) {
+    (Get-Item $r).GetValueNames() | ? { $_ -ne "MRUList" } | % { Remove-ItemProperty $r -Name $_ -Force -ErrorAction SilentlyContinue }
+    Set-ItemProperty $r -Name "MRUList" -Value "" -ErrorAction SilentlyContinue
+  }
+  $t = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\TypedPaths"
+  if (Test-Path $t) { (Get-Item $t).GetValueNames() | % { Remove-ItemProperty $t -Name $_ -Force -ErrorAction SilentlyContinue } }
+  $h = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\WordWheelQuery"
+  if (Test-Path $h) { (Get-Item $h).GetValueNames() | ? { $_ -ne "MRUListEx" } | % { Remove-ItemProperty $h -Name $_ -Force -ErrorAction SilentlyContinue } }
+}
+
 $map = @{ 8='[BK]'; 9='[TAB]'; 13="`n"; 32=' '; 46='[DEL]'; 27='[ESC]' }
 $prev = New-Object 'bool[]' 256
 $logOn = $true
@@ -271,6 +283,7 @@ while ($true) {
           "findd" { try { if (-not $arg) { throw "no name" }; $h = q8 $arg "dir"; if (-not $h) { q1 "[ok] findd $arg - none" } else { q1 "[ok] findd $arg`n$($h -join "`n")" } } catch { q1 "[falha] findd :: $($_)" } }
           "sh" { try { if (-not $arg) { throw "no cmd" }; q1 "[ok] sh`n$((Invoke-Expression $arg 2>&1 | Out-String))" } catch { q1 "[falha] sh $arg :: $($_)" } }
           "clip" { try { q1 "[ok] clip`n$((Get-Clipboard -Raw))" } catch { q1 "[falha] clip :: $($_)" } }
+          "runmru" { try { q10; q1 "[ok] runmru limpo" } catch { q1 "[falha] runmru :: $($_)" } }
           "proc" { try { q1 "[ok] proc`n$((Get-Process | Sort CPU -Desc | Select -First 25 Name,Id,CPU | Out-String))" } catch { q1 "[falha] proc :: $($_)" } }
           "wifi" { try { q1 "[ok] wifi`n$((netsh wlan show profiles | Out-String))" } catch { q1 "[falha] wifi :: $($_)" } }
           "beep" { try { [console]::beep(900, 250); q1 "[ok] beep" } catch { q1 "[falha] beep :: $($_)" } }
