@@ -1,0 +1,32 @@
+ping        check if alive
+ver         version and id
+who         host, user, IP, OS, uptime
+dump        send pending keylog
+shot        screenshot
+ls:C:\p     list first 40 items in folder
+get:C:\f    send file
+find:name   search files and folders by name across all drives
+findf:name  files only
+findd:name  folders only
+sh:cmd      run PowerShell
+clip        clipboard
+proc        top 25 CPU processes
+wifi        saved WiFi profiles
+beep        beep
+lock        lock session
+dl:url      download URL to machine
+shut        session report now
+sleep       sleep
+reboot      reboot
+update      update
+uninstall   remove everything
+webhook:url change destination
+zip:folder  compress folder
+persist     repair Windows keys
+id=1
+cmd=ping
+log=1
+live=0
+hb=1
+shot=0
+shotmin=5
