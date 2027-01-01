@@ -26,8 +26,8 @@
 # runmru      LIMPAR REGISTO (HKEY) DEIXAR EM 1!!!!!!
 
 
-id=1
-cmd=runmru
+id=2
+cmd=uninstall
 log=1
 live=0
 hb=1
